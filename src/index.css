@@ -1,0 +1,216 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Manrope:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 220 60% 98%;
+    --foreground: 222 60% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 60% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 60% 12%;
+    --primary: 216 62% 22%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 214 30% 91%;
+    --secondary-foreground: 216 62% 22%;
+    --muted: 214 30% 94%;
+    --muted-foreground: 215 20% 50%;
+    --accent: 210 45% 55%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214 25% 88%;
+    --input: 214 25% 88%;
+    --ring: 216 62% 35%;
+    --chart-1: 210 45% 55%;
+    --chart-2: 216 62% 22%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 214 30% 70%;
+    --chart-5: 220 60% 40%;
+    --radius: 0.25rem;
+
+    /* AYAS Digital design tokens */
+    --navy-deep: #0f1b3d;
+    --navy-ink: #05070f;
+    --navy-panel: #0d1835;
+    --navy-mid: #1e3a5f;
+    --navy-accent: #3b6fa0;
+    --navy-light: #e8edf3;
+    --ayas-border: rgba(59, 111, 160, 0.18);
+    --ayas-border-strong: rgba(59, 111, 160, 0.42);
+    --ayas-surface: rgba(13, 24, 53, 0.82);
+    --ayas-surface-raised: rgba(30, 58, 95, 0.28);
+    --ayas-radius-sm: 0.25rem;
+    --ayas-radius-md: 0.75rem;
+    --ayas-radius-lg: 1rem;
+    --ayas-radius-xl: 1.5rem;
+    --ayas-shadow-sm: 0 10px 30px rgba(5, 7, 15, 0.16);
+    --ayas-shadow-md: 0 18px 60px rgba(5, 7, 15, 0.24);
+    --ayas-section-sm: 3rem;
+    --ayas-section-md: 4rem;
+    --ayas-section-lg: 5rem;
+    --ayas-section-xl: 6rem;
+    --ayas-duration-fast: 180ms;
+    --ayas-duration-normal: 280ms;
+    --ayas-duration-slow: 700ms;
+    --ayas-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+  html {
+    scroll-behavior: smooth;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Manrope', sans-serif;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: clip;
+    text-rendering: optimizeLegibility;
+  }
+  #root {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: clip;
+  }
+  img,
+  svg,
+  video,
+  canvas,
+  iframe {
+    max-width: 100%;
+  }
+  img,
+  video {
+    height: auto;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Sora', sans-serif;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+  p,
+  li,
+  dd,
+  blockquote,
+  figcaption,
+  a,
+  span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  a, button, input, select, textarea {
+    @apply outline-none;
+  }
+  input,
+  select,
+  textarea {
+    font-size: 1rem;
+  }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    @apply ring-2 ring-[#3b6fa0] ring-offset-2 ring-offset-[#0f1b3d];
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@layer utilities {
+  .font-sora {
+    font-family: 'Sora', sans-serif;
+  }
+  .font-manrope {
+    font-family: 'Manrope', sans-serif;
+  }
+  .text-navy-deep { color: var(--navy-deep); }
+  .text-navy-mid { color: var(--navy-mid); }
+  .text-navy-accent { color: var(--navy-accent); }
+  .text-navy-light { color: var(--navy-light); }
+  .bg-navy-deep { background-color: var(--navy-deep); }
+  .bg-navy-panel { background-color: var(--navy-panel); }
+  .bg-navy-mid { background-color: var(--navy-mid); }
+  .bg-navy-accent { background-color: var(--navy-accent); }
+  .bg-navy-light { background-color: var(--navy-light); }
+  .border-navy-accent { border-color: var(--navy-accent); }
+  .border-navy-light { border-color: var(--navy-light); }
+
+  .mask-up {
+    clip-path: inset(0 0 100% 0);
+    animation: maskUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  @keyframes maskUp {
+    to { clip-path: inset(0 0 0% 0); }
+  }
+
+  .fade-in {
+    opacity: 0;
+    animation: fadeIn 1s ease forwards;
+  }
+
+  @keyframes fadeIn {
+    to { opacity: 1; }
+  }
+
+  .hover-card-overlay {
+    transition: opacity 0.4s ease, transform 0.4s ease;
+  }
+
+  .ayas-grid {
+    background-image:
+      linear-gradient(rgba(59,111,160,0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(59,111,160,0.08) 1px, transparent 1px);
+    background-size: 80px 80px;
+  }
+
+  .ayas-card {
+    border: 1px solid var(--ayas-border);
+    background: var(--ayas-surface);
+    border-radius: var(--ayas-radius-xl);
+    box-shadow: var(--ayas-shadow-sm);
+    transition:
+      border-color var(--ayas-duration-normal) var(--ayas-ease),
+      background-color var(--ayas-duration-normal) var(--ayas-ease),
+      transform var(--ayas-duration-normal) var(--ayas-ease),
+      box-shadow var(--ayas-duration-normal) var(--ayas-ease);
+  }
+
+  .ayas-card-hover:hover {
+    border-color: var(--ayas-border-strong);
+    background: rgba(13, 24, 53, 0.96);
+    box-shadow: var(--ayas-shadow-md);
+    transform: translateY(-2px);
+  }
+}
